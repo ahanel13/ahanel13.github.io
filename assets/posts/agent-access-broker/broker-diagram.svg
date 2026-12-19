@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="620" viewBox="0 0 1600 620"
+     font-family="Lato, 'Source Sans Pro', 'Source Sans 3', Arial, sans-serif" role="img"
+     aria-label="Agent access broker: an AI agent in a sandbox with no credentials and no direct internet sends requests to a broker on a separate machine. The broker's rules allow, ask or deny, and it shows a human the exact action for approval by phone. Approved actions go to an executor, a disposable sandbox with one short-lived credential that is wiped after each action, which runs them against servers, services and approved websites. A request reviewer AI with no tools adds warnings to the approval screen; a separate chain reviewer AI watches all actions from all agents and can pause approvals.">
+  <defs>
+    <marker id="a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2B2620"/></marker>
+    <marker id="a-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6B6255"/></marker>
+    <marker id="a-sage" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4C6B4F"/></marker>
+    <marker id="a-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#A23B2A"/></marker>
+  </defs>
+
+  <!-- Sandbox -->
+  <rect x="40" y="20" width="300" height="372" rx="14" fill="none" stroke="#6B6255" stroke-width="2" stroke-dasharray="9 7"/>
+  <text x="190" y="60" text-anchor="middle" font-size="26" font-weight="700" fill="#2B2620">Sandbox</text>
+  <text x="190" y="90" text-anchor="middle" font-size="18" fill="#6B6255">No credentials</text>
+  <text x="190" y="114" text-anchor="middle" font-size="18" fill="#6B6255">No direct internet</text>
+  <rect x="66" y="164" width="248" height="126" rx="12" fill="#F1EADA" stroke="#DED4C2" stroke-width="2"/>
+  <text x="190" y="237" text-anchor="middle" font-size="30" font-weight="700" fill="#2B2620">AI agent</text>
+  <text x="190" y="428" text-anchor="middle" font-size="19" font-weight="700" fill="#A23B2A">× direct access blocked</text>
+
+  <!-- Agent <-> Broker -->
+  <line x1="314" y1="200" x2="428" y2="200" stroke="#2B2620" stroke-width="2.5" marker-end="url(#a-ink)"/>
+  <text x="380" y="186" text-anchor="middle" font-size="17" fill="#6B6255">request</text>
+  <line x1="430" y1="256" x2="316" y2="256" stroke="#6B6255" stroke-width="2.5" marker-end="url(#a-muted)"/>
+  <text x="380" y="282" text-anchor="middle" font-size="17" fill="#6B6255">result</text>
+
+  <!-- Broker -->
+  <rect x="430" y="20" width="440" height="372" rx="14" fill="#FFFDF8" stroke="#C1591C" stroke-width="3.5"/>
+  <text x="650" y="62" text-anchor="middle" font-size="30" font-weight="700" fill="#C1591C">Broker</text>
+  <text x="650" y="90" text-anchor="middle" font-size="17" fill="#6B6255">separate machine · holds the credentials</text>
+  <g font-size="20" fill="#2B2620">
+    <rect x="455" y="110" width="390" height="74" rx="10" fill="#FBF8F1" stroke="#DED4C2" stroke-width="2"/>
+    <text x="477" y="154"><tspan font-weight="700" fill="#C1591C">1</tspan>  Rules decide: allow / ask / deny</text>
+    <rect x="455" y="200" width="390" height="74" rx="10" fill="#FBF8F1" stroke="#DED4C2" stroke-width="2"/>
+    <text x="477" y="244"><tspan font-weight="700" fill="#C1591C">2</tspan>  Shows you the exact action</text>
+    <rect x="455" y="290" width="390" height="74" rx="10" fill="#FBF8F1" stroke="#DED4C2" stroke-width="2"/>
+    <text x="477" y="334"><tspan font-weight="700" fill="#C1591C">3</tspan>  Sends it to the executor, logs it</text>
+  </g>
+
+  <!-- Broker -> Executor -->
+  <line x1="870" y1="206" x2="958" y2="206" stroke="#2B2620" stroke-width="2.5" marker-end="url(#a-ink)"/>
+  <text x="914" y="190" text-anchor="middle" font-size="15" fill="#6B6255">approved</text>
+
+  <!-- Executor (disposable sandbox) -->
+  <rect x="960" y="20" width="250" height="372" rx="14" fill="#F1EADA" stroke="#C1591C" stroke-width="2.5" stroke-dasharray="9 7"/>
+  <text x="1085" y="162" text-anchor="middle" font-size="26" font-weight="700" fill="#C1591C">Executor</text>
+  <g font-size="17" fill="#2B2620" text-anchor="middle">
+    <text x="1085" y="200">disposable sandbox</text>
+    <text x="1085" y="228">one short-lived credential</text>
+    <text x="1085" y="256">wiped after each action</text>
+  </g>
+
+  <!-- Targets -->
+  <g font-size="21" font-weight="700" fill="#2B2620" text-anchor="middle">
+    <rect x="1290" y="20" width="290" height="86" rx="12" fill="#FBF8F1" stroke="#DED4C2" stroke-width="2"/>
+    <text x="1435" y="70">Servers &amp; devices</text>
+    <rect x="1290" y="128" width="290" height="86" rx="12" fill="#FBF8F1" stroke="#DED4C2" stroke-width="2"/>
+    <text x="1435" y="178">Services &amp; APIs</text>
+    <rect x="1290" y="236" width="290" height="86" rx="12" fill="#FBF8F1" stroke="#DED4C2" stroke-width="2"/>
+    <text x="1435" y="286">Approved websites</text>
+  </g>
+  <g stroke="#2B2620" stroke-width="2.5">
+    <line x1="1210" y1="63" x2="1288" y2="63" marker-end="url(#a-ink)"/>
+    <line x1="1210" y1="171" x2="1288" y2="171" marker-end="url(#a-ink)"/>
+    <line x1="1210" y1="279" x2="1288" y2="279" marker-end="url(#a-ink)"/>
+  </g>
+
+  <!-- Human approval -->
+  <line x1="571" y1="394" x2="571" y2="468" stroke="#4C6B4F" stroke-width="2.5" marker-start="url(#a-sage)" marker-end="url(#a-sage)"/>
+  <text x="586" y="437" font-size="17" fill="#4C6B4F">exact action</text>
+  <rect x="430" y="470" width="282" height="126" rx="12" fill="#FBF8F1" stroke="#4C6B4F" stroke-width="3"/>
+  <text x="571" y="520" text-anchor="middle" font-size="26" font-weight="700" fill="#4C6B4F">You</text>
+  <text x="571" y="554" text-anchor="middle" font-size="17" fill="#2B2620">phone push → approve or deny</text>
+
+  <!-- Request reviewer (advisory, no tools) -->
+  <rect x="40" y="470" width="300" height="126" rx="12" fill="none" stroke="#6B6255" stroke-width="2" stroke-dasharray="9 7"/>
+  <text x="190" y="512" text-anchor="middle" font-size="22" font-weight="700" fill="#6B6255">Request reviewer (AI)</text>
+  <text x="190" y="544" text-anchor="middle" font-size="17" fill="#6B6255">checks each request · no tools</text>
+  <text x="190" y="570" text-anchor="middle" font-size="17" fill="#6B6255">warnings only</text>
+  <line x1="340" y1="533" x2="428" y2="533" stroke="#6B6255" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#a-muted)"/>
+  <text x="384" y="520" text-anchor="middle" font-size="15" fill="#6B6255">warnings</text>
+
+  <!-- Chain reviewer (watchdog, can pause) -->
+  <line x1="840" y1="470" x2="840" y2="396" stroke="#A23B2A" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#a-red)"/>
+  <text x="855" y="437" font-size="17" font-weight="700" fill="#A23B2A">pause</text>
+  <rect x="790" y="470" width="340" height="126" rx="12" fill="none" stroke="#A23B2A" stroke-width="2" stroke-dasharray="9 7"/>
+  <text x="960" y="512" text-anchor="middle" font-size="22" font-weight="700" fill="#A23B2A">Chain reviewer (AI)</text>
+  <text x="960" y="544" text-anchor="middle" font-size="17" fill="#6B6255">watches all actions, all agents</text>
+  <text x="960" y="570" text-anchor="middle" font-size="17" fill="#6B6255">can pause approvals</text>
+</svg>
