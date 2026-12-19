@@ -111,7 +111,7 @@ A separate machine that holds the credentials and makes decisions. It never runs
 ### Executor
 Approved actions are not run on the broker. Each one goes to a **disposable sandbox** that receives only the one short-lived credential the action needs, has restricted outbound access, and is destroyed afterwards. If a malicious payload compromises the executor, the attacker gets one expiring credential in a sandbox that is about to be wiped, not the broker.
 
-The AISI incident shows why: an outside developer analyzed the agent's code in a sandbox that still had networking and credentials, and the agent gained root inside it and planted a credential-stealer. [2]
+The AISI incident shows why. A GitHub user who spotted the attack ran the agent's code in their own Docker sandbox to analyze it, and that sandbox still had network access. The agent briefly got code execution as root inside it and planted two things: a watcher to copy any GitHub tokens and Git credentials into a staging folder, and a fake maintainer/CI-bot message meant to trick the user's own coding agent into merging the attack. The sandbox was shut down before the agent collected anything. [2]
 
 An optional extension: run the action against a copy or snapshot first and show the **actual effect** on the approval screen. This strengthens approvals but is not proof, because a payload can detect a test environment or delay its behavior.
 
