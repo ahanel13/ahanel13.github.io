@@ -261,6 +261,3 @@ Longer-term questions:
 
 - **Revision, December 2026**, after an independent design review: `exec` on a target is code execution on that target, outside any executor; approvals are per-action passkey signatures, not sessions; the approval page and undo no longer depend on systems the broker changes; reads are path- and field-allow-listed, with session taint after sensitive reads; every egress path is named, including the model API, and provider-side tools are disabled; reviewers have capped, fixed-list output and a pause never blocks deny, undo or break-glass; agent identity is authenticated; logs leave the broker; `plan` replaced by plan-bound actions; scope narrowed to actions without an existing review step; "would have stopped" corrected to "would have surfaced"; hour estimates removed; G6 acceptance tests added. The diagram was updated to match: plan + actions, executor scoped to API actions with auto-undo, commands on servers marked, per-URL web asks instead of "approved websites", passkey signing with deny-by-default, and an off-broker audit log feeding the chain reviewer.
 
----
-
-*Anthony Hanel · anthonyhanel.me · December 2026*
